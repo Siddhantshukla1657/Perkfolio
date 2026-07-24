@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { CheckCircle } from 'lucide-react';
 
 interface ToastProps {
@@ -7,18 +8,15 @@ interface ToastProps {
 }
 
 export function Toast({ message, type, onDismiss }: ToastProps) {
-  // Auto-dismiss after 3 seconds
-  setTimeout(onDismiss, 3000);
+  useEffect(() => {
+    const timer = setTimeout(onDismiss, 3500);
+    return () => clearTimeout(timer);
+  }, [onDismiss]);
 
   return (
-    <div
-      className={`toast toast--${type}`}
-      role="status"
-      aria-live="polite"
-      onClick={onDismiss}
-    >
-      <CheckCircle size={16} className="toast__icon" style={{ color: type === 'success' ? 'var(--color-claimed)' : 'var(--color-unaware)' }} />
-      <span>{message}</span>
+    <div className="toast" onClick={onDismiss} style={{ cursor: 'pointer' }}>
+      <CheckCircle size={14} style={{ color: type === 'success' ? 'var(--accent)' : 'var(--unaware)', flexShrink: 0 }} />
+      <span style={{ fontSize: 12, color: 'var(--text-primary)' }}>{message}</span>
     </div>
   );
 }

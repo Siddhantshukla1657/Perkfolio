@@ -96,5 +96,5 @@ export interface IssuerCardSummary {
   topCategory: string;
 }
 
-export type ViewMode = 'member' | 'issuer';
+export type ViewMode = 'member' | 'issuer' | 'risk-profile' | 'smart-layers' | 'value-tracker' | 'margin-rules' | 'rule-engine';
 export type PortfolioFilter = 'all' | 'Unaware' | 'Near-miss' | 'Mismatched';
